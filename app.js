@@ -611,11 +611,26 @@ document.getElementById("shareCopyBtn").addEventListener("click", async () => {
 
 // Mobile Menu
 const navLinks = document.getElementById("navLinks");
-document.getElementById("mobileMenuBtn").addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+mobileMenuBtn.setAttribute("aria-expanded", "false");
+mobileMenuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
 });
 navLinks.querySelectorAll("a").forEach((a) => {
-  a.addEventListener("click", () => navLinks.classList.remove("open"));
+  a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    navLinks.classList.remove("open");
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    closeCart();
+    closeFlyer();
+  }
 });
 
 // Menu Search
