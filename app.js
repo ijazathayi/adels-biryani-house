@@ -273,6 +273,9 @@ MENU_ITEMS.forEach((item) => {
   selectedVariants[item.id] = 0;
 });
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
 const saveState = () => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -321,7 +324,7 @@ const renderMenu = () => {
   }
 
   if (filtered.length === 0) {
-    menuGrid.innerHTML = `<div class="menu-empty">No dishes matched "<strong>${searchQuery}</strong>". Try another keyword or select "All Dishes".</div>`;
+    menuGrid.innerHTML = `<div class="menu-empty">${tf("menu.empty", { q: escapeHtml(searchQuery) })}</div>`;
     return;
   }
 
@@ -336,7 +339,7 @@ const renderMenu = () => {
               ${item.variants
                 .map(
                   (v, idx) =>
-                    `<option value="${idx}" ${idx === activeIdx ? "selected" : ""}>${v.label} — $${v.price.toFixed(2)}</option>`
+                    `<option value="${idx}" ${idx === activeIdx ? "selected" : ""}>${trVariant(v.label)} — $${v.price.toFixed(2)}</option>`
                 )
                 .join("")}
             </select>`
@@ -345,14 +348,14 @@ const renderMenu = () => {
       return `
         <article class="menu-card">
           <div>
-            <span class="menu-cat">${item.categoryLabel}</span>
-            <h3>${item.name}</h3>
-            <p>${item.description}</p>
+            <span class="menu-cat">${trCategory(item)}</span>
+            <h3>${trDishName(item)}</h3>
+            <p>${trDishDesc(item)}</p>
           </div>
           <div class="menu-controls">
             ${controlLeft}
             <button type="button" class="btn btn-sm btn-primary add-menu-btn" data-item="${item.id}">
-              + Add
+              ${tr("specials.add", "+ Add")}
             </button>
           </div>
         </article>`;
@@ -365,19 +368,22 @@ const renderRewards = () => {
   document.getElementById("navPointsCount").textContent = pts;
   document.getElementById("rewardsBalanceLarge").textContent = pts;
   document.getElementById("drawerPointsAvail").textContent = pts;
-  document.getElementById("memberNameDisplay").textContent = state.memberName;
+  const defaultNames = ["Guest Foodie", "Client Gourmand"];
+  document.getElementById("memberNameDisplay").textContent = defaultNames.includes(state.memberName)
+    ? tf("guest.default")
+    : state.memberName;
 
-  let tier = "Silver Spice";
-  let nextText = `${Math.max(0, 500 - pts)} pts to Gold Dum Tier`;
+  let tier = tf("tier.silver");
+  let nextText = tf("tier.toGold", { n: Math.max(0, 500 - pts) });
   let pct = Math.min(100, (pts / 500) * 100);
 
   if (pts >= 1000) {
-    tier = "Platinum Biryani Man";
-    nextText = "Top Tier Unlocked • VIP Rewards";
+    tier = tf("tier.platinum");
+    nextText = tf("tier.top");
     pct = 100;
   } else if (pts >= 500) {
-    tier = "Gold Dum";
-    nextText = `${1000 - pts} pts to Platinum Biryani Man`;
+    tier = tf("tier.gold");
+    nextText = tf("tier.toPlatinum", { n: 1000 - pts });
     pct = Math.min(100, ((pts - 500) / 500) * 100);
   }
 
@@ -386,10 +392,8 @@ const renderRewards = () => {
   document.getElementById("tierProgressFill").style.width = `${pct}%`;
 
   const bonusBtn = document.getElementById("demoBonusBtn");
-  if (state.socialBonusClaimed) {
-    bonusBtn.textContent = "✓ 100 Social Connect Bonus Claimed";
-    bonusBtn.disabled = true;
-  }
+  bonusBtn.textContent = state.socialBonusClaimed ? tf("bonus.claimed") : tf("bonus.claim");
+  if (state.socialBonusClaimed) bonusBtn.disabled = true;
 };
 
 const addToCart = (id, name, variant, price) => {
@@ -402,7 +406,12 @@ const addToCart = (id, name, variant, price) => {
   }
   saveState();
   renderCart();
-  showToast(`Added ${name} (${variant}) to your order.`);
+  showToast(tf("toast.added", { name: trDishNameOr(id, name), variant: trVariant(variant) }));
+};
+
+const trDishNameOr = (id, fallback) => {
+  const found = MENU_ITEMS.find((i) => i.id === id);
+  return found ? trDishName(found) : trSpecialName(id, fallback);
 };
 
 const renderCart = () => {
@@ -412,8 +421,8 @@ const renderCart = () => {
   if (state.cart.length === 0) {
     cartItemsContainer.innerHTML = `
       <div class="empty-cart">
-        <strong>Your order is empty</strong>
-        <p>Add Chennai-style biryanis, starters, or Bread Halwa to start earning rewards.</p>
+        <strong>${tf("empty.title")}</strong>
+        <p>${tf("empty.text")}</p>
       </div>`;
   } else {
     cartItemsContainer.innerHTML = state.cart
@@ -421,8 +430,8 @@ const renderCart = () => {
         (item) => `
         <div class="cart-item">
           <div class="cart-item-info">
-            <strong>${item.name}</strong>
-            <span>${item.variant} • CAD $${item.price.toFixed(2)}</span>
+            <strong>${trDishNameOr(item.id, item.name)}</strong>
+            <span>${trVariant(item.variant)} • CAD $${item.price.toFixed(2)}</span>
           </div>
           <div class="cart-item-controls">
             <button type="button" class="qty-btn" data-action="dec" data-key="${item.key}">-</button>
@@ -442,7 +451,7 @@ const renderCart = () => {
   if (cost > state.points || subtotal === 0) {
     if (cost > state.points && rewardSelect.value !== "none") {
       rewardSelect.value = "none";
-      showToast(`You need ${cost} pts to redeem that reward.`);
+      showToast(tf("toast.needReward", { cost }));
     }
     discount = 0;
   }
@@ -462,7 +471,7 @@ const renderCart = () => {
   }
   cartTaxEl.textContent = `$${tax.toFixed(2)}`;
   cartTotalEl.textContent = `$${total.toFixed(2)}`;
-  pointsToEarnEl.textContent = `${earnPts} pts`;
+  pointsToEarnEl.textContent = tf("cart.earnPts", { n: earnPts });
 };
 
 // Event Listeners
@@ -540,7 +549,7 @@ cartBackdrop.addEventListener("click", closeCart);
 
 document.getElementById("checkoutBtn").addEventListener("click", () => {
   if (state.cart.length === 0) {
-    showToast("Add items to your cart before placing an order.");
+    showToast(tf("toast.needItems"));
     return;
   }
 
@@ -559,7 +568,7 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   renderRewards();
   closeCart();
 
-  showToast(`Order placed for ${state.orderType}! You earned +${earned} Rewards pts.`);
+  showToast(tf("toast.orderPlaced", { type: tf("type." + state.orderType), earned }));
 });
 
 document.getElementById("memberForm").addEventListener("submit", (e) => {
@@ -571,7 +580,7 @@ document.getElementById("memberForm").addEventListener("submit", (e) => {
   input.value = "";
   saveState();
   renderRewards();
-  showToast(`Rewards pass saved for ${val}.`);
+  showToast(tf("toast.passSaved", { name: val }));
 });
 
 document.getElementById("demoBonusBtn").addEventListener("click", () => {
@@ -581,7 +590,7 @@ document.getElementById("demoBonusBtn").addEventListener("click", () => {
   saveState();
   renderRewards();
   renderCart();
-  showToast("+100 Rewards Points added!");
+  showToast(tf("toast.bonus"));
 });
 
 document.getElementById("openRewardsBtn").addEventListener("click", () => {
@@ -603,9 +612,9 @@ flyerModal.addEventListener("click", (e) => {
 document.getElementById("shareCopyBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(window.location.href);
-    showToast("Link copied to clipboard!");
+    showToast(tf("toast.copied"));
   } catch (_) {
-    showToast("Share Adel's Biryani House: 900 Ottawa St, Windsor, ON!");
+    showToast(tf("toast.share"));
   }
 });
 
@@ -662,8 +671,16 @@ if (reservationForm) {
     const name = document.getElementById("resName").value.trim();
 
     const refCode = "ABH-" + Math.floor(100000 + Math.random() * 900000);
-    document.getElementById("confirmSummary").textContent =
-      `Reserved for ${name} (${guests}, ${seating}) on ${date} at ${time} at 900 Ottawa Street, Windsor.`;
+    const guestsLabel = document.getElementById("resGuests").selectedOptions[0].textContent.trim();
+    const seatingLabel = document.getElementById("resSeating").selectedOptions[0].textContent.trim();
+    const timeLabel = document.getElementById("resTime").selectedOptions[0].textContent.trim();
+    document.getElementById("confirmSummary").textContent = tf("confirm.summary", {
+      name,
+      guests: guestsLabel,
+      seating: seatingLabel,
+      date,
+      time: timeLabel
+    });
     document.getElementById("confirmRefCode").textContent = refCode;
 
     state.points += 50;
@@ -673,7 +690,7 @@ if (reservationForm) {
 
     reservationForm.style.display = "none";
     reservationConfirmation.style.display = "block";
-    showToast("Table reserved! +50 Rewards Points added to your pass.");
+    showToast(tf("toast.reserved"));
   });
 
   document.getElementById("newReservationBtn").addEventListener("click", () => {
@@ -682,6 +699,33 @@ if (reservationForm) {
     reservationConfirmation.style.display = "none";
     reservationForm.style.display = "grid";
   });
+}
+
+// Re-render dynamic content when the language changes
+document.addEventListener("languagechange", () => {
+  renderMenu();
+  renderRewards();
+  renderCart();
+});
+
+// Scroll Reveal
+const revealEls = document.querySelectorAll(".reveal-on-scroll");
+if (revealEls.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("js-reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  revealEls.forEach((el) => revealObserver.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("in-view"));
 }
 
 // Init

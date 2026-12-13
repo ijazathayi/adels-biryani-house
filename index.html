@@ -20,11 +20,11 @@
   <!-- Subtle Top Info Strip -->
   <div class="top-bar">
     <div class="container top-bar-inner">
-      <span><strong>No Fridge. No Freezer.</strong> Fresh Biryanis Prepared Daily</span>
+      <span data-i18n-html="top.promise"><strong>No Fridge. No Freezer.</strong> Fresh Biryanis Prepared Daily</span>
       <span class="sep">|</span>
-      <span>900 Ottawa Street, Windsor, ON</span>
+      <span data-i18n="top.address">900 Ottawa Street, Windsor, ON</span>
       <span class="sep">|</span>
-      <span>Open Daily 12:00 PM – 11:30 PM</span>
+      <span data-i18n="top.hours">Open Daily 12:00 PM – 11:30 PM</span>
       <span class="sep">|</span>
       <a href="tel:2265066901">(226) 506-6901</a>
     </div>
@@ -37,23 +37,37 @@
         <img src="images/logo.png" alt="Adel's Biryani House Logo" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-name">Adel's Biryani House</span>
-          <span class="brand-sub">Adel The Biryani Man • Est. 1981</span>
+          <span class="brand-sub" data-i18n="brand.sub">Adel The Biryani Man • Est. 1981</span>
         </div>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#specials">Specials</a>
-        <a href="#menu">Menu</a>
-        <a href="#reserve">Reserve Table</a>
-        <a href="#rewards">Rewards</a>
-        <a href="#chef">Our Chef</a>
-        <a href="#connect">Visit &amp; Connect</a>
+        <a href="#specials" data-i18n="nav.specials">Specials</a>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#reserve" data-i18n="nav.reserve">Reserve Table</a>
+        <a href="#rewards" data-i18n="nav.rewards">Rewards</a>
+        <a href="#chef" data-i18n="nav.chef">Our Chef</a>
+        <a href="#connect" data-i18n="nav.connect">Visit &amp; Connect</a>
+
+        <div class="nav-lang">
+          <span data-i18n="lang.label">Language</span>
+          <div class="lang-switch" role="group" aria-label="Language / Langue">
+            <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+          </div>
+        </div>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Langue">
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+        </div>
+
         <button class="rewards-pill" id="openRewardsBtn" title="Your Rewards Points">
           <span class="star">★</span>
-          <span id="navPointsCount">150</span> pts
+          <span id="navPointsCount">150</span>
+          <span data-i18n="pts">pts</span>
         </button>
 
         <button class="cart-btn" id="openCartBtn" aria-label="Open Online Order Cart">
@@ -62,7 +76,7 @@
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
-          <span>Order</span>
+          <span data-i18n="nav.order">Order</span>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
 
@@ -78,35 +92,35 @@
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-eyebrow">
-          <span class="rating-pill">★ 4.5 (715+ Reviews)</span>
-          <span class="location-pill">Windsor, Ontario • Since 1981</span>
+          <span class="rating-pill" data-i18n="hero.rating">★ 4.5 (715+ Reviews)</span>
+          <span class="location-pill" data-i18n="hero.location">Windsor, Ontario • Since 1981</span>
         </div>
 
-        <h1>Authentic Chennai-Style Dum Biryani, Crafted Fresh Daily.</h1>
+        <h1 data-i18n="hero.title">Authentic Chennai-Style Dum Biryani, Crafted Fresh Daily.</h1>
 
-        <p class="hero-desc">
+        <p class="hero-desc" data-i18n-html="hero.desc">
           Welcome to <strong>Adel's Biryani House</strong> on Ottawa Street. Led by Chef Adel
           (<em>"Adel The Biryani Man"</em>), we slow-cook fragrant basmati biryanis, South Indian starters,
           and signature Bread Halwa from scratch—never frozen, never reheated.
         </p>
 
         <div class="hero-ctas">
-          <a href="#menu" class="btn btn-primary">Order Online &amp; Earn Points</a>
-          <a href="#reserve" class="btn btn-outline-light">Reserve a Table</a>
+          <a href="#menu" class="btn btn-primary" data-i18n="hero.cta1">Order Online &amp; Earn Points</a>
+          <a href="#reserve" class="btn btn-outline-light" data-i18n="hero.cta2">Reserve a Table</a>
         </div>
 
         <div class="hero-metrics">
           <div class="metric">
             <strong>CAD $6+</strong>
-            <span>Signature Biryanis</span>
+            <span data-i18n="hero.metric1">Signature Biryanis</span>
           </div>
           <div class="metric">
             <strong>CAD $10–20</strong>
-            <span>Typical Meal</span>
+            <span data-i18n="hero.metric2">Typical Meal</span>
           </div>
           <div class="metric">
             <strong>10 pts / $1</strong>
-            <span>Online Rewards</span>
+            <span data-i18n="hero.metric3">Online Rewards</span>
           </div>
         </div>
       </div>
@@ -118,9 +132,90 @@
             alt="Authentic Chennai-style Chicken Dum Biryani in copper handi pot at Adel's Biryani House"
           />
           <div class="hero-photo-caption">
-            <span>Dine-In • Takeout • Party Catering</span>
-            <button type="button" class="flyer-text-link" id="openFlyerBtn">View Print Flyer</button>
+            <span data-i18n="hero.caption">Dine-In • Takeout • Party Catering</span>
+            <button type="button" class="flyer-text-link" id="openFlyerBtn" data-i18n="hero.flyer">View Print Flyer</button>
           </div>
+        </div>
+
+        <div class="hero-chef-badge">
+          <img
+            src="images/chef-adel-oridginal.jpeg"
+            alt="Chef Adel in the kitchen at Adel's Biryani House"
+            class="hero-chef-avatar"
+          />
+          <div class="chef-bubble">
+            <span class="wave" aria-hidden="true">👋</span>
+            <span data-i18n="hero.chefBubble">Welcome, friend! The dum pot is ready.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrolling Promise Ribbon -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <div class="ribbon-group">
+        <span data-i18n="ribbon.noFridge">No Fridge</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.noFreezer">No Freezer</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.fresh">Dum-Cooked Fresh Daily</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.since">Chennai Style Since 1981</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.windsor">Windsor, Ontario</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.services">Dine-In • Takeout • Catering</span><span class="dot">✦</span>
+      </div>
+      <div class="ribbon-group">
+        <span data-i18n="ribbon.noFridge">No Fridge</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.noFreezer">No Freezer</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.fresh">Dum-Cooked Fresh Daily</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.since">Chennai Style Since 1981</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.windsor">Windsor, Ontario</span><span class="dot">✦</span>
+        <span data-i18n="ribbon.services">Dine-In • Takeout • Catering</span><span class="dot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chef Adel Welcome -->
+  <section class="welcome-section" id="welcome">
+    <div class="container welcome-grid">
+      <div class="welcome-portrait reveal-on-scroll">
+        <div class="welcome-arch">
+          <img
+            src="images/chef-adel.jpg"
+            alt="Chef Adel at the counter, ready to welcome guests to Adel's Biryani House"
+          />
+        </div>
+
+        <div class="welcome-bubble">
+          <span class="wave" aria-hidden="true">👋</span>
+          <p data-i18n="welcome.bubble">Vanakkam! Come in, sit down — I'll bring the biryani myself.</p>
+        </div>
+
+        <div class="welcome-seal" aria-hidden="true">
+          <span>EST.</span>
+          <strong>1981</strong>
+          <span>WINDSOR</span>
+        </div>
+      </div>
+
+      <div class="welcome-copy reveal-on-scroll">
+        <span class="eyebrow" data-i18n="welcome.eyebrow">A Welcome From Chef Adel</span>
+        <h2 data-i18n-html="welcome.title">Pull up a chair — <em>you're family now.</em></h2>
+        <p data-i18n="welcome.p1">
+          I'm Adel. For more than four decades I have started before sunrise to roast whole spices,
+          marinate by hand, and seal every pot of dum biryani the old Chennai way. Walk through the door
+          and the smell finds you first — saffron rice, curry leaf, and slow-cooked masala.
+        </p>
+        <p data-i18n="welcome.p2">
+          Nothing here sits overnight. No fridge, no freezer. Every plate is made for you, today.
+          If this is your first visit, tell me — I will point you to our Chicken 65 Biryani and finish
+          your meal with warm Bread Halwa.
+        </p>
+
+        <p class="welcome-signature"><span class="sign-name">Adel</span> <span class="sign-role" data-i18n="welcome.signRole">— The Biryani Man</span></p>
+
+        <div class="welcome-ctas">
+          <a href="#menu" class="btn btn-primary" data-i18n="welcome.cta1">See the Menu &amp; Order</a>
+          <a href="#reserve" class="btn btn-outline" data-i18n="welcome.cta2">Reserve Your Table</a>
         </div>
       </div>
     </div>
@@ -137,9 +232,9 @@
       </div>
 
       <div class="specials-content">
-        <span class="eyebrow">Every Friday • Limited Fresh Batch</span>
-        <h2>Chef's Friday Specials</h2>
-        <p class="specials-intro">
+        <span class="eyebrow" data-i18n="specials.eyebrow">Every Friday • Limited Fresh Batch</span>
+        <h2 data-i18n="specials.title">Chef's Friday Specials</h2>
+        <p class="specials-intro" data-i18n="specials.intro">
           Prepared in small batches every Friday using slow-simmered Chennai thokku masala, whole spices,
           and steamed basmati rice served with boiled egg.
         </p>
@@ -147,8 +242,8 @@
         <div class="special-rows">
           <div class="special-row">
             <div>
-              <h3>Chicken Thokku Biryani with Egg</h3>
-              <p>Slow-simmered spicy chicken thokku masala folded into aromatic dum basmati rice with egg.</p>
+              <h3 data-i18n="specials.item1">Chicken Thokku Biryani with Egg</h3>
+              <p data-i18n="specials.item1Desc">Slow-simmered spicy chicken thokku masala folded into aromatic dum basmati rice with egg.</p>
             </div>
             <div class="special-action">
               <span class="price">CAD $11.99</span>
@@ -159,6 +254,7 @@
                 data-name="Chicken Thokku Biryani with Egg"
                 data-variant="Friday Special"
                 data-price="11.99"
+                data-i18n="specials.add"
               >
                 + Add
               </button>
@@ -167,8 +263,8 @@
 
           <div class="special-row">
             <div>
-              <h3>Pepper Chicken Thokku Biryani with Egg</h3>
-              <p>Cracked black peppercorn roasted chicken thokku layered with saffron dum biryani and egg.</p>
+              <h3 data-i18n="specials.item2">Pepper Chicken Thokku Biryani with Egg</h3>
+              <p data-i18n="specials.item2Desc">Cracked black peppercorn roasted chicken thokku layered with saffron dum biryani and egg.</p>
             </div>
             <div class="special-action">
               <span class="price">CAD $12.99</span>
@@ -179,6 +275,7 @@
                 data-name="Pepper Chicken Thokku Biryani with Egg"
                 data-variant="Friday Special"
                 data-price="12.99"
+                data-i18n="specials.add"
               >
                 + Add
               </button>
@@ -193,20 +290,20 @@
   <section class="menu-section" id="menu">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">100% Fresh Daily • Zero Freezer</span>
-        <h2>Restaurant Menu</h2>
-        <p>Select a category and portion size to add items to your online order and earn loyalty points.</p>
+        <span class="eyebrow" data-i18n="menu.eyebrow">100% Fresh Daily • Zero Freezer</span>
+        <h2 data-i18n="menu.title">Restaurant Menu</h2>
+        <p data-i18n="menu.intro">Select a category and portion size to add items to your online order and earn loyalty points.</p>
       </div>
 
       <div class="menu-toolbar">
         <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
-          <button class="tab-btn active" data-category="all">All Dishes</button>
-          <button class="tab-btn" data-category="biryani">Biryanis</button>
-          <button class="tab-btn" data-category="starters">Starters &amp; Curries</button>
-          <button class="tab-btn" data-category="indo">Indo-Chinese</button>
-          <button class="tab-btn" data-category="combos">Combos</button>
-          <button class="tab-btn" data-category="trays">Party Trays</button>
-          <button class="tab-btn" data-category="drinks">Drinks &amp; Desserts</button>
+          <button class="tab-btn active" data-category="all" data-i18n="menu.tabAll">All Dishes</button>
+          <button class="tab-btn" data-category="biryani" data-i18n="menu.tabBiryani">Biryanis</button>
+          <button class="tab-btn" data-category="starters" data-i18n="menu.tabStarters">Starters &amp; Curries</button>
+          <button class="tab-btn" data-category="indo" data-i18n="menu.tabIndo">Indo-Chinese</button>
+          <button class="tab-btn" data-category="combos" data-i18n="menu.tabCombos">Combos</button>
+          <button class="tab-btn" data-category="trays" data-i18n="menu.tabTrays">Party Trays</button>
+          <button class="tab-btn" data-category="drinks" data-i18n="menu.tabDrinks">Drinks &amp; Desserts</button>
         </div>
         <div class="menu-search-wrap">
           <input
@@ -214,6 +311,7 @@
             id="menuSearchInput"
             class="menu-search-input"
             placeholder="Search dishes (e.g., Mutton, Pakoda, Halwa)..."
+            data-i18n-placeholder="menu.search"
             aria-label="Search menu dishes"
           />
         </div>
@@ -222,7 +320,7 @@
       <div class="menu-scroll-box" id="menuScrollBox">
         <div class="menu-grid" id="menuGrid"></div>
       </div>
-      <p class="menu-scroll-hint">Scroll inside the menu box to browse all dishes, or filter by category above.</p>
+      <p class="menu-scroll-hint" data-i18n="menu.scrollHint">Scroll inside the menu box to browse all dishes, or filter by category above.</p>
     </div>
   </section>
 
@@ -230,9 +328,9 @@
   <section class="reserve-section" id="reserve">
     <div class="container reserve-grid">
       <div class="reserve-info">
-        <span class="eyebrow">Dine-In Experience • 900 Ottawa St</span>
-        <h2>Reserve Your Table</h2>
-        <p>
+        <span class="eyebrow" data-i18n="reserve.eyebrow">Dine-In Experience • 900 Ottawa St</span>
+        <h2 data-i18n="reserve.title">Reserve Your Table</h2>
+        <p data-i18n-html="reserve.desc">
           Join us for freshly steamed Chennai-style dum biryani served hot at your table.
           Book ahead for family dinners, Friday Specials, or group celebrations—and earn
           <strong>+50 Rewards Points</strong> when you reserve online.
@@ -240,16 +338,16 @@
 
         <div class="reserve-highlights">
           <div class="reserve-highlight-item">
-            <strong>Open Daily</strong>
-            <span>12:00 PM – 11:30 PM</span>
+            <strong data-i18n="reserve.h1t">Open Daily</strong>
+            <span data-i18n="reserve.h1s">12:00 PM – 11:30 PM</span>
           </div>
           <div class="reserve-highlight-item">
-            <strong>Instant Confirmation</strong>
-            <span>No prepayment required</span>
+            <strong data-i18n="reserve.h2t">Instant Confirmation</strong>
+            <span data-i18n="reserve.h2s">No prepayment required</span>
           </div>
           <div class="reserve-highlight-item">
-            <strong>Group Friendly</strong>
-            <span>Up to 12+ guests &amp; family booths</span>
+            <strong data-i18n="reserve.h3t">Group Friendly</strong>
+            <span data-i18n="reserve.h3s">Up to 12+ guests &amp; family booths</span>
           </div>
         </div>
       </div>
@@ -258,70 +356,70 @@
         <form id="reservationForm" class="reserve-form">
           <div class="form-row-2">
             <div class="form-group">
-              <label for="resDate">Date</label>
+              <label for="resDate" data-i18n="reserve.date">Date</label>
               <input type="date" id="resDate" required />
             </div>
             <div class="form-group">
-              <label for="resTime">Time</label>
+              <label for="resTime" data-i18n="reserve.time">Time</label>
               <select id="resTime" required>
-                <option value="12:30 PM">12:30 PM (Lunch)</option>
-                <option value="1:30 PM">1:30 PM (Lunch)</option>
-                <option value="5:30 PM">5:30 PM (Early Dinner)</option>
-                <option value="7:00 PM" selected>7:00 PM (Dinner)</option>
-                <option value="8:00 PM">8:00 PM (Dinner)</option>
-                <option value="9:00 PM">9:00 PM (Late Dinner)</option>
-                <option value="10:00 PM">10:00 PM (Late Night)</option>
+                <option value="12:30 PM" data-i18n="reserve.t1">12:30 PM (Lunch)</option>
+                <option value="1:30 PM" data-i18n="reserve.t2">1:30 PM (Lunch)</option>
+                <option value="5:30 PM" data-i18n="reserve.t3">5:30 PM (Early Dinner)</option>
+                <option value="7:00 PM" selected data-i18n="reserve.t4">7:00 PM (Dinner)</option>
+                <option value="8:00 PM" data-i18n="reserve.t5">8:00 PM (Dinner)</option>
+                <option value="9:00 PM" data-i18n="reserve.t6">9:00 PM (Late Dinner)</option>
+                <option value="10:00 PM" data-i18n="reserve.t7">10:00 PM (Late Night)</option>
               </select>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="resGuests">Party Size</label>
+              <label for="resGuests" data-i18n="reserve.partySize">Party Size</label>
               <select id="resGuests" required>
-                <option value="2 Guests" selected>2 Guests</option>
-                <option value="3 Guests">3 Guests</option>
-                <option value="4 Guests">4 Guests</option>
-                <option value="6 Guests">6 Guests</option>
-                <option value="8 Guests">8 Guests</option>
-                <option value="10+ Guests (Group)">10+ Guests (Group)</option>
+                <option value="2 Guests" selected data-i18n="reserve.g2">2 Guests</option>
+                <option value="3 Guests" data-i18n="reserve.g3">3 Guests</option>
+                <option value="4 Guests" data-i18n="reserve.g4">4 Guests</option>
+                <option value="6 Guests" data-i18n="reserve.g6">6 Guests</option>
+                <option value="8 Guests" data-i18n="reserve.g8">8 Guests</option>
+                <option value="10+ Guests (Group)" data-i18n="reserve.g10">10+ Guests (Group)</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="resSeating">Seating Preference</label>
+              <label for="resSeating" data-i18n="reserve.seating">Seating Preference</label>
               <select id="resSeating">
-                <option value="Main Dining">Main Dining</option>
-                <option value="Family Booth">Family Booth</option>
-                <option value="Window Table">Window Table</option>
+                <option value="Main Dining" data-i18n="reserve.s1">Main Dining</option>
+                <option value="Family Booth" data-i18n="reserve.s2">Family Booth</option>
+                <option value="Window Table" data-i18n="reserve.s3">Window Table</option>
               </select>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="resName">Full Name</label>
-              <input type="text" id="resName" placeholder="Your name" required maxlength="50" />
+              <label for="resName" data-i18n="reserve.name">Full Name</label>
+              <input type="text" id="resName" placeholder="Your name" data-i18n-placeholder="reserve.namePh" required maxlength="50" />
             </div>
             <div class="form-group">
-              <label for="resPhone">Phone Number</label>
+              <label for="resPhone" data-i18n="reserve.phone">Phone Number</label>
               <input type="tel" id="resPhone" placeholder="(226) 555-0199" required maxlength="25" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="resNotes">Special Requests (Optional)</label>
-            <input type="text" id="resNotes" placeholder="High chair, mild spice, birthday dessert..." maxlength="100" />
+            <label for="resNotes" data-i18n="reserve.notes">Special Requests (Optional)</label>
+            <input type="text" id="resNotes" placeholder="High chair, mild spice, birthday dessert..." data-i18n-placeholder="reserve.notesPh" maxlength="100" />
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Confirm Table Reservation (+50 pts)</button>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="reserve.submit">Confirm Table Reservation (+50 pts)</button>
         </form>
 
         <div id="reservationConfirmation" class="reserve-confirmation" style="display: none;">
-          <div class="confirm-badge">✓ Table Reserved</div>
-          <h3>We look forward to hosting you!</h3>
+          <div class="confirm-badge" data-i18n="reserve.badge">✓ Table Reserved</div>
+          <h3 data-i18n="reserve.confirmTitle">We look forward to hosting you!</h3>
           <p id="confirmSummary"></p>
-          <p class="confirm-ref">Booking Ref: <strong id="confirmRefCode"></strong></p>
-          <button type="button" class="btn btn-sm btn-outline" id="newReservationBtn">Make Another Reservation</button>
+          <p class="confirm-ref"><span data-i18n="reserve.ref">Booking Ref:</span> <strong id="confirmRefCode"></strong></p>
+          <button type="button" class="btn btn-sm btn-outline" id="newReservationBtn" data-i18n="reserve.again">Make Another Reservation</button>
         </div>
       </div>
     </div>
@@ -331,9 +429,9 @@
   <section class="rewards-section" id="rewards">
     <div class="container rewards-grid">
       <div class="rewards-info">
-        <span class="eyebrow">Adel's Loyalty Program</span>
-        <h2>Earn Rewards With Every Online Order</h2>
-        <p>
+        <span class="eyebrow" data-i18n="rewards.eyebrow">Adel's Loyalty Program</span>
+        <h2 data-i18n="rewards.title">Earn Rewards With Every Online Order</h2>
+        <p data-i18n-html="rewards.desc">
           Earn <strong>10 points for every $1 CAD</strong> spent online. Redeem your points at checkout
           for complimentary Bread Halwa, Mango Lassi, order discounts, or a free Chicken Biryani.
         </p>
@@ -342,29 +440,29 @@
           <div class="perk-item">
             <span class="perk-badge">100 pts</span>
             <div>
-              <strong>Free Bread Halwa (2 oz)</strong>
-              <span>Caramelized Chennai-style dessert with ghee &amp; cashews</span>
+              <strong data-i18n="rewards.perk1t">Free Bread Halwa (2 oz)</strong>
+              <span data-i18n="rewards.perk1s">Caramelized Chennai-style dessert with ghee &amp; cashews</span>
             </div>
           </div>
           <div class="perk-item">
             <span class="perk-badge">250 pts</span>
             <div>
-              <strong>Free Mango Lassi</strong>
-              <span>Chilled Alphonso mango yogurt drink</span>
+              <strong data-i18n="rewards.perk2t">Free Mango Lassi</strong>
+              <span data-i18n="rewards.perk2s">Chilled Alphonso mango yogurt drink</span>
             </div>
           </div>
           <div class="perk-item">
             <span class="perk-badge">500 pts</span>
             <div>
-              <strong>$5.00 Off Your Order</strong>
-              <span>Instant discount applied in your cart</span>
+              <strong data-i18n="rewards.perk3t">$5.00 Off Your Order</strong>
+              <span data-i18n="rewards.perk3s">Instant discount applied in your cart</span>
             </div>
           </div>
           <div class="perk-item">
             <span class="perk-badge">1,000 pts</span>
             <div>
-              <strong>Free Regular Chicken Biryani</strong>
-              <span>Our signature basmati dum biryani on the house</span>
+              <strong data-i18n="rewards.perk4t">Free Regular Chicken Biryani</strong>
+              <span data-i18n="rewards.perk4s">Our signature basmati dum biryani on the house</span>
             </div>
           </div>
         </div>
@@ -373,7 +471,7 @@
       <div class="loyalty-card">
         <div class="loyalty-top">
           <div>
-            <span class="loyalty-kicker">DIGITAL REWARDS PASS</span>
+            <span class="loyalty-kicker" data-i18n="rewards.kicker">DIGITAL REWARDS PASS</span>
             <h3 id="memberNameDisplay">Guest Foodie</h3>
           </div>
           <span class="tier-pill" id="memberTierBadge">Silver Spice</span>
@@ -381,7 +479,7 @@
 
         <div class="loyalty-points">
           <span class="points-big" id="rewardsBalanceLarge">150</span>
-          <span class="points-label">POINTS AVAILABLE</span>
+          <span class="points-label" data-i18n="rewards.pointsLabel">POINTS AVAILABLE</span>
         </div>
 
         <div class="progress-wrap">
@@ -392,10 +490,10 @@
         </div>
 
         <form class="member-form" id="memberForm">
-          <label for="memberNameInput">Personalize Your Rewards Pass</label>
+          <label for="memberNameInput" data-i18n="rewards.passLabel">Personalize Your Rewards Pass</label>
           <div class="member-row">
-            <input type="text" id="memberNameInput" placeholder="Your name or email" maxlength="40" />
-            <button type="submit" class="btn btn-sm btn-gold">Save</button>
+            <input type="text" id="memberNameInput" placeholder="Your name or email" data-i18n-placeholder="rewards.passPh" maxlength="40" />
+            <button type="submit" class="btn btn-sm btn-gold" data-i18n="rewards.save">Save</button>
           </div>
         </form>
 
@@ -409,20 +507,20 @@
   <!-- Chef Adel Editorial Section -->
   <section class="chef-section" id="chef">
     <div class="container chef-grid">
-      <div class="chef-portrait">
+      <div class="chef-portrait reveal-on-scroll">
         <img src="images/chef-adel-oridginal.jpeg" alt="Chef Adel - Adel The Biryani Man" />
       </div>
 
-      <div class="chef-bio">
-        <span class="eyebrow">Meet The Chef</span>
-        <h2>Chef Adel — "Adel The Biryani Man"</h2>
-        <p>
+      <div class="chef-bio reveal-on-scroll">
+        <span class="eyebrow" data-i18n="chef.eyebrow">Meet The Chef</span>
+        <h2 data-i18n-html="chef.title">Chef Adel — "Adel The Biryani Man"</h2>
+        <p data-i18n-html="chef.p1">
           With culinary roots stretching back to <strong>1981</strong>, Chef Adel has made
           <strong>Adel's Biryani House</strong> a beloved Windsor institution at 900 Ottawa Street.
           Proudly wearing the Canadian maple leaf on his chef coat, he brings authentic Chennai-style
           dum cooking to Ontario's tables.
         </p>
-        <p>
+        <p data-i18n-html="chef.p2">
           Every pot is prepared under a strict <strong>No Fridge, No Freezer</strong> promise—freshly
           marinated meats, hand-roasted spices, and aged basmati rice sealed and steamed daily until
           11:30 PM.
@@ -430,16 +528,16 @@
 
         <div class="chef-credentials">
           <div>
-            <strong>Since 1981</strong>
-            <span>Traditional Recipe</span>
+            <strong data-i18n="chef.c1t">Since 1981</strong>
+            <span data-i18n="chef.c1s">Traditional Recipe</span>
           </div>
           <div>
-            <strong>4.5 ★ Rating</strong>
-            <span>715+ Reviews</span>
+            <strong data-i18n="chef.c2t">4.5 ★ Rating</strong>
+            <span data-i18n="chef.c2s">715+ Reviews</span>
           </div>
           <div>
-            <strong>100% Fresh</strong>
-            <span>Cooked Daily</span>
+            <strong data-i18n="chef.c3t">100% Fresh</strong>
+            <span data-i18n="chef.c3s">Cooked Daily</span>
           </div>
         </div>
       </div>
@@ -450,57 +548,60 @@
   <section class="connect-section" id="connect">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Follow &amp; Order</span>
-        <h2>Visit Us &amp; Stay Connected</h2>
-        <p>Dine with us on Ottawa Street, connect on social media, or order through your preferred delivery partner.</p>
+        <span class="eyebrow" data-i18n="connect.eyebrow">Follow &amp; Order</span>
+        <h2 data-i18n="connect.title">Visit Us &amp; Stay Connected</h2>
+        <p data-i18n="connect.intro">Dine with us on Ottawa Street, connect on social media, or order through your preferred delivery partner.</p>
       </div>
 
       <div class="connect-grid">
         <a href="https://www.facebook.com/search/top/?q=Adels%20Biryani%20House%20Windsor" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-badge fb">f</div>
           <h3>Facebook</h3>
-          <p>Friday Specials, catering announcements &amp; Windsor community updates.</p>
-          <span class="card-link">Connect on Facebook →</span>
+          <p data-i18n="connect.fbDesc">Friday Specials, catering announcements &amp; Windsor community updates.</p>
+          <span class="card-link" data-i18n="connect.fbLink">Connect on Facebook →</span>
         </a>
 
         <a href="https://www.instagram.com/explore/tags/adelsbiryanihouse/" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-badge ig">IG</div>
           <h3>Instagram</h3>
-          <p>Fresh dum pot reveals, crispy Chicken 65 &amp; Bread Halwa reels.</p>
-          <span class="card-link">Follow on Instagram →</span>
+          <p data-i18n="connect.igDesc">Fresh dum pot reveals, crispy Chicken 65 &amp; Bread Halwa reels.</p>
+          <span class="card-link" data-i18n="connect.igLink">Follow on Instagram →</span>
         </a>
 
         <a href="https://www.ubereats.com/ca/store/adels-biryani-house-900-ottawa-street/ytxSMO6zUw-c8tKIw3Xctw" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-badge ue">UE</div>
           <h3>Uber Eats</h3>
-          <p>Fast local delivery across Windsor straight from 900 Ottawa St.</p>
-          <span class="card-link">Order on Uber Eats →</span>
+          <p data-i18n="connect.ueDesc">Fast local delivery across Windsor straight from 900 Ottawa St.</p>
+          <span class="card-link" data-i18n="connect.ueLink">Order on Uber Eats →</span>
         </a>
 
         <a href="https://www.doordash.com/search/store/Adel's%20Biryani%20House%20Windsor/" target="_blank" rel="noopener noreferrer" class="connect-card">
           <div class="connect-badge dd">DD</div>
           <h3>DoorDash &amp; Skip</h3>
-          <p>Order meals, combos &amp; family trays via DoorDash or SkipTheDishes.</p>
-          <span class="card-link">Order on DoorDash →</span>
+          <p data-i18n="connect.ddDesc">Order meals, combos &amp; family trays via DoorDash or SkipTheDishes.</p>
+          <span class="card-link" data-i18n="connect.ddLink">Order on DoorDash →</span>
         </a>
       </div>
 
       <div class="location-card">
         <div class="location-info">
           <h3>900 Ottawa Street, Windsor, ON N8X 2E1</h3>
-          <p><strong>Hours:</strong> Open Daily 12:00 PM – 11:30 PM &nbsp;•&nbsp; <strong>Phone:</strong> <a href="tel:2265066901">(226) 506-6901</a></p>
-          <p><strong>Services:</strong> Dine-In • Takeout • Party Trays &amp; Catering</p>
+          <p data-i18n-html="connect.hours">
+            <strong>Hours:</strong> Open Daily 12:00 PM – 11:30 PM &nbsp;•&nbsp;
+            <strong>Phone:</strong> <a href="tel:2265066901">(226) 506-6901</a>
+          </p>
+          <p data-i18n-html="connect.services"><strong>Services:</strong> Dine-In • Takeout • Party Trays &amp; Catering</p>
           <div class="location-actions">
-            <a href="https://maps.google.com/?q=900+Ottawa+Street+Windsor+ON+N8X+2E1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get Directions</a>
-            <a href="https://www.google.com/search?kgmid=%2Fg%2F11gsylh8sm" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Google Reviews (4.5 ★)</a>
+            <a href="https://maps.google.com/?q=900+Ottawa+Street+Windsor+ON+N8X+2E1" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="connect.directions">Get Directions</a>
+            <a href="https://www.google.com/search?kgmid=%2Fg%2F11gsylh8sm" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="connect.reviews">Google Reviews (4.5 ★)</a>
           </div>
         </div>
 
         <div class="location-share">
-          <h4>Share With Friends</h4>
-          <p>Invite friends in Windsor to try authentic Chennai-style dum biryani.</p>
+          <h4 data-i18n="connect.shareTitle">Share With Friends</h4>
+          <p data-i18n="connect.shareDesc">Invite friends in Windsor to try authentic Chennai-style dum biryani.</p>
           <div class="share-row">
-            <button type="button" class="share-btn" id="shareCopyBtn">Copy Link</button>
+            <button type="button" class="share-btn" id="shareCopyBtn" data-i18n="connect.copy">Copy Link</button>
             <a class="share-btn" href="https://wa.me/?text=Check%20out%20Adel's%20Biryani%20House%20at%20900%20Ottawa%20St%2C%20Windsor!%20Fresh%20Chennai-style%20dum%20biryani%20starting%20at%20%246." target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
@@ -519,11 +620,11 @@
         </div>
       </div>
       <div class="footer-links">
-        <a href="#specials">Specials</a>
-        <a href="#menu">Menu</a>
-        <a href="#rewards">Rewards</a>
-        <a href="#chef">Chef Adel</a>
-        <a href="#connect">Contact</a>
+        <a href="#specials" data-i18n="nav.specials">Specials</a>
+        <a href="#menu" data-i18n="nav.menu">Menu</a>
+        <a href="#rewards" data-i18n="nav.rewards">Rewards</a>
+        <a href="#chef" data-i18n="nav.chef">Chef Adel</a>
+        <a href="#connect" data-i18n="nav.connect">Contact</a>
       </div>
     </div>
   </footer>
@@ -533,8 +634,8 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Online Order Cart">
     <div class="drawer-header">
       <div>
-        <h3>Your Online Order</h3>
-        <span class="drawer-sub">Earn 10 Rewards pts per $1 CAD</span>
+        <h3 data-i18n="cart.title">Your Online Order</h3>
+        <span class="drawer-sub" data-i18n="cart.sub">Earn 10 Rewards pts per $1 CAD</span>
       </div>
       <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
     </div>
@@ -543,39 +644,42 @@
 
     <div class="drawer-footer">
       <div class="order-type-toggle">
-        <button type="button" class="order-type-btn active" data-type="pickup">Pickup (900 Ottawa St)</button>
-        <button type="button" class="order-type-btn" data-type="delivery">Local Delivery</button>
+        <button type="button" class="order-type-btn active" data-type="pickup" data-i18n="cart.pickup">Pickup (900 Ottawa St)</button>
+        <button type="button" class="order-type-btn" data-type="delivery" data-i18n="cart.delivery">Local Delivery</button>
       </div>
 
       <div class="redeem-box">
-        <label for="rewardSelect">Redeem Points (<span id="drawerPointsAvail">150</span> pts available)</label>
+        <label for="rewardSelect">
+          <span data-i18n="cart.redeem">Redeem Points</span>
+          (<span id="drawerPointsAvail">150</span> <span data-i18n="cart.ptsAvail">pts available</span>)
+        </label>
         <select id="rewardSelect">
-          <option value="none">Save points for later</option>
-          <option value="halwa" data-cost="100" data-discount="1.00">100 pts → Free Bread Halwa (-$1.00)</option>
-          <option value="lassi" data-cost="250" data-discount="3.00">250 pts → Free Mango Lassi (-$3.00)</option>
-          <option value="off5" data-cost="500" data-discount="5.00">500 pts → $5.00 Off Order (-$5.00)</option>
-          <option value="biryani" data-cost="1000" data-discount="6.00">1,000 pts → Free Chicken Biryani (-$6.00)</option>
+          <option value="none" data-i18n="cart.savePts">Save points for later</option>
+          <option value="halwa" data-cost="100" data-discount="1.00" data-i18n="cart.rw1">100 pts → Free Bread Halwa (-$1.00)</option>
+          <option value="lassi" data-cost="250" data-discount="3.00" data-i18n="cart.rw2">250 pts → Free Mango Lassi (-$3.00)</option>
+          <option value="off5" data-cost="500" data-discount="5.00" data-i18n="cart.rw3">500 pts → $5.00 Off Order (-$5.00)</option>
+          <option value="biryani" data-cost="1000" data-discount="6.00" data-i18n="cart.rw4">1,000 pts → Free Chicken Biryani (-$6.00)</option>
         </select>
       </div>
 
       <div class="cart-summary">
-        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="summary-row"><span data-i18n="cart.subtotal">Subtotal</span><span id="cartSubtotal">$0.00</span></div>
         <div class="summary-row discount-row" id="discountRow" style="display:none;">
-          <span>Rewards Discount</span><span id="cartDiscount">-$0.00</span>
+          <span data-i18n="cart.discount">Rewards Discount</span><span id="cartDiscount">-$0.00</span>
         </div>
-        <div class="summary-row"><span>HST (13% ON)</span><span id="cartTax">$0.00</span></div>
-        <div class="summary-row total-row"><span>Total (CAD)</span><span id="cartTotal">$0.00</span></div>
-        <div class="points-earn">★ You will earn <strong id="pointsToEarn">0 pts</strong> on this order</div>
+        <div class="summary-row"><span data-i18n="cart.tax">HST (13% ON)</span><span id="cartTax">$0.00</span></div>
+        <div class="summary-row total-row"><span data-i18n="cart.total">Total (CAD)</span><span id="cartTotal">$0.00</span></div>
+        <div class="points-earn">★ <span data-i18n="cart.earn">You will earn</span> <strong id="pointsToEarn">0 pts</strong> <span data-i18n="cart.earnSuffix">on this order</span></div>
       </div>
 
-      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">Place Online Order</button>
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn" data-i18n="cart.checkout">Place Online Order</button>
     </div>
   </aside>
 
   <!-- Print Flyer Modal -->
   <div class="modal-backdrop" id="flyerModal">
     <div class="modal-content">
-      <button type="button" class="close-btn modal-close" id="closeFlyerModal">&times;</button>
+      <button type="button" class="close-btn modal-close" id="closeFlyerModal" aria-label="Close">&times;</button>
       <img src="images/menu-flyer.jpg" alt="Adel's Biryani House Friday Specials Flyer" />
     </div>
   </div>
@@ -583,6 +687,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
